@@ -1,0 +1,19 @@
+{
+  "name": "space-invaders",
+  "version": "1.0.0",
+  "description": "Node-powered Space Invaders with a browser canvas client",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "game",
+    "space-invaders",
+    "node",
+    "canvas"
+  ],
+  "author": "",
+  "license": "MIT"
+}

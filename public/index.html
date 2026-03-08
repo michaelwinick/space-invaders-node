@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Space Invaders Node Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="hud">
+        <div class="hud-item"><span class="label">SCORE</span><span id="score">0</span></div>
+        <div class="hud-item"><span class="label">LEVEL</span><span id="level">1</span></div>
+        <div class="hud-item"><span class="label">LIVES</span><span id="lives">3</span></div>
+      </header>
+
+      <section class="canvas-wrap">
+        <canvas id="game" width="960" height="640" aria-label="Space Invaders game canvas"></canvas>
+        <div id="message" class="message">Press SPACE or tap FIRE to begin</div>
+      </section>
+
+      <section class="controls">
+        <button id="leftBtn" class="control-btn" type="button">LEFT</button>
+        <button id="fireBtn" class="control-btn control-fire" type="button">FIRE</button>
+        <button id="rightBtn" class="control-btn" type="button">RIGHT</button>
+      </section>
+
+      <section class="meta">
+        <p>Keyboard: A / D or Arrow keys to move, Space to shoot, R to restart.</p>
+        <button id="restartBtn" type="button">Restart</button>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>

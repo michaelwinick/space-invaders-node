@@ -1,0 +1,166 @@
+:root {
+  --bg-1: #080818;
+  --bg-2: #0a2239;
+  --bg-3: #12355b;
+  --panel: rgba(8, 18, 39, 0.72);
+  --accent: #f7b538;
+  --accent-2: #7de2d1;
+  --text: #eef7ff;
+  --danger: #ff5d73;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 20% 20%, rgba(247, 181, 56, 0.22) 0, transparent 26%),
+    radial-gradient(circle at 80% 10%, rgba(125, 226, 209, 0.18) 0, transparent 30%),
+    linear-gradient(160deg, var(--bg-1), var(--bg-2) 55%, var(--bg-3));
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.game-shell {
+  width: min(100%, 1080px);
+  background: var(--panel);
+  border: 1px solid rgba(238, 247, 255, 0.25);
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(4px);
+  padding: 14px;
+  animation: shell-in 700ms ease;
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.hud-item {
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(6, 10, 26, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+}
+
+.label {
+  display: block;
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+  color: var(--accent);
+}
+
+.canvas-wrap {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #030915;
+}
+
+.message {
+  position: absolute;
+  inset: auto 0 28px 0;
+  margin: 0 auto;
+  width: fit-content;
+  max-width: 90%;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  padding: 8px 12px;
+  text-align: center;
+  font-size: 14px;
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+.controls {
+  margin-top: 12px;
+  display: none;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.control-btn {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 10px;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.control-fire {
+  background: linear-gradient(180deg, var(--accent), #ce8f1c);
+  color: #1d1504;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+#restartBtn {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--accent-2);
+  color: #032524;
+  font-weight: 700;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translateY(-2px);
+    opacity: 1;
+  }
+}
+
+@keyframes shell-in {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 760px) {
+  .controls {
+    display: grid;
+  }
+
+  .meta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
